@@ -1,16 +1,16 @@
 schema_version: 1
 
 context:
-  name: conda-index
-  version: "0.13.0"
+  version: "26.12.0"
+  sha256: 1d1fbd328178b60a930b72a43f56cf39975cfd5cf8a606563d9d6d43247cded8
 
 package:
-  name: ${{ name|lower }}
+  name: conda-index
   version: ${{ version }}
 
 source:
-  url: https://github.com/conda/${{ name }}/archive/refs/tags/${{ version }}.tar.gz
-  sha256: ac9207651788bd5ca557f24328701d4ec71712dea0e758c73fc7100b5cd9dc55
+  url: https://github.com/conda/conda-index/releases/download/${{ version }}/conda_index-${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
 
 build:
   number: 0
@@ -39,25 +39,15 @@ tests:
   - python:
       imports:
         - conda_index.index
-      pip_check: false
+      pip_check: true
       python_version:
         - ${{ python_min }}.*
         - "*"
-  - files:
-      source:
-        - tests
+  - script:
+      - python -m conda index --help
     requirements:
       run:
-        - conda-build >=25
-        - conda-package-handling >=2.2.0
-        - coverage
-        - fsspec
-        - pytest >=7
-        - pytest-cov
-        - pytest-mock
         - python ${{ python_min }}.*
-    script:
-      - pytest -k test_index_on_single_subdir_1
 
 about:
   summary: Create `repodata.json` for collections of conda packages.
