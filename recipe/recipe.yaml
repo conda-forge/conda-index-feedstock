@@ -46,8 +46,6 @@ tests:
       - python -m conda index --help
     requirements:
       run:
-        - conda-build >=25
-        - conda-package-handling >=2.2.0
         - python ${{ python_min }}.*
 
 about:
