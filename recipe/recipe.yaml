@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: conda-index
-  version: "0.13.0"
+  version: "26.12.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://github.com/conda/${{ name }}/archive/refs/tags/${{ version }}.tar.gz
-  sha256: ac9207651788bd5ca557f24328701d4ec71712dea0e758c73fc7100b5cd9dc55
+  sha256: 9bde6c77622e28725c8c5cba709bf08b1767cd7effab61975374bd202d85be03
 
 build:
   number: 0
